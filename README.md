@@ -208,10 +208,7 @@ docs/             diagrams, charts, findings, validation, Spark plan
 - Spark runs in local mode. The same jobs would run on AWS Glue, EMR or Databricks with configuration changes only.
 - Next steps: MedDRA grouping of reaction terms, cross-sender duplicate detection, and a dashboard on the gold tables.
 
-## Disclaimer
-
-*For portfolio and educational use. Not medical advice.*
 
 ## Author
 
-**&lt;YOUR NAME&gt;** · [LinkedIn](https://www.linkedin.com/in/<YOUR_LINKEDIN>) · [GitHub](https://github.com/<YOUR_GITHUB>)
+**&lt;Hariharan Nadanasabapathi&gt;** · [LinkedIn](https://www.linkedin.com/in/<YOUR_LINKEDIN>) · [GitHub](https://github.com/<YOUR_GITHUB>)
