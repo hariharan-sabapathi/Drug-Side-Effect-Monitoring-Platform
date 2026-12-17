@@ -1,213 +1,298 @@
 # Drug Side Effects Platform
 
-![Apache Spark](https://img.shields.io/badge/Apache%20Spark-3.5-E25A1C?logo=apachespark&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
-![AWS S3](https://img.shields.io/badge/AWS-S3-569A31?logo=amazons3&logoColor=white)
-![Airflow](https://img.shields.io/badge/Airflow-2.11-017CEE?logo=apacheairflow&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Parquet](https://img.shields.io/badge/Apache-Parquet-50ABF1?logo=apache&logoColor=white)
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?style=flat&logo=apachespark&logoColor=white)
+![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat&logo=apacheairflow&logoColor=white)
+![AWS S3](https://img.shields.io/badge/AWS%20S3-569A31?style=flat&logo=amazons3&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Parquet](https://img.shields.io/badge/Parquet-50ABF1?style=flat&logo=apache&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+
+------------------------------------------------------------------------
 
 ## Project Overview
 
-> **Which drugs have the most serious side-effect reports, and what are the most common problems reported for each drug?**
+> **Which drugs have the most serious side-effect reports, and what are
+> the most common problems reported for each drug?**
 
-When a patient has a bad reaction to a medicine, doctors, pharmacists, patients and drug companies can report it to the
-FDA (FAERS, the FDA Adverse Event Reporting System). openFDA publishes these reports as nested JSON: 340,000–420,000
-reports per quarter, about 3 GB zipped and roughly 20 GB unzipped. Each report lists several drugs and several reactions.
+This project is built for **drug-safety (pharmacovigilance) teams** who
+watch their products, **pharmacists** asking "what is most often reported
+with this drug?", and **researchers** looking for reactions that show up
+unusually often with one drug.
 
-This project downloads one quarter at a time from openFDA, lands the files in an **S3 data lake**, and runs **three
-PySpark jobs** that turn the nested JSON into **bronze → silver → gold Parquet layers**. **Spark SQL** answers the
-question from the gold tables. **Airflow** in Docker runs one quarter per run, publishes it only when every data check
-passes, and reprocesses an old quarter automatically when FDA changes it.
+When a patient has a bad reaction to a medicine, doctors, pharmacists,
+patients and drug companies can report it to the FDA (FAERS, the FDA
+Adverse Event Reporting System). openFDA publishes these reports as
+nested JSON: 340,000-420,000 reports per quarter, about 3 GB zipped and
+roughly 20 GB unzipped. Each report lists several drugs and several
+reactions.
 
-**Who it is for:** drug-safety (pharmacovigilance) teams watching their products, pharmacists asking "what is most
-often reported with this drug?", and researchers looking for reactions that show up unusually often with one drug.
+Airflow downloads one quarter at a time from openFDA into an **Amazon S3
+data lake**, and **three PySpark jobs** turn the nested JSON into
+**bronze, silver and gold Parquet layers**. **Spark SQL** answers the
+question from the gold tables. A quarter is published only when every
+data check passes, and an old quarter is reprocessed automatically when
+FDA changes it.
 
 ## Key Findings
 
-Four quarters (2025q4–2026q3), 1,514,611 reports. Full tables: [`docs/findings.md`](docs/findings.md).
+From the validated run on four quarters (**2025q4-2026q3**, 1,514,611
+reports). Counts are reports where the drug is a suspect drug. Full
+tables: [`docs/findings.md`](docs/findings.md).
 
-- **RITUXIMAB has the most serious reports** (18,392 of 19,110 reports, 96.2% serious), followed by SEMAGLUTIDE
-  (17,932) and RISANKIZUMAB-RZAA (16,809). Oncology and immunology drugs dominate: they treat severe illness, so
-  serious outcomes are expected in their reports.
-- **DUPILUMAB is the most reported drug** (148,582 reports) but only 10.8% of its reports are serious. Its top
-  reported problems are itching (PRURITUS, 15.5% of its reports) and atopic dermatitis.
-- **GLP-1 drugs are growing fast.** SEMAGLUTIDE went from 3,396 reports in 2025q4 to 10,778 in 2026q3 (×3.2), and
-  ORFORGLIPRON appeared with 2,384 reports. NAUSEA is the most reported problem for both SEMAGLUTIDE and TIRZEPATIDE.
-- **Consumers now send most reports** (46.4% → 55.4% across the four quarters), and their reports are less often
-  serious (36–46%) than doctors' (76–84%). The overall serious share drops from 55.8% to 52.2% as a result.
-- **Some reactions are reported thousands of times more often than expected with one drug**, e.g. MENINGIOMA with
-  MEDROXYPROGESTERONE ACETATE (11,009 reports, signal ratio lower bound 4,429). Many extreme ratios on small drugs are
-  batch artifacts (about 50 reports that each list the same long drug list and one unusual term); the
-  analysis shows them separately.
-
-| Most serious reports | Who reports |
-|---|---|
-| ![Most serious drugs](docs/charts/most_serious_drugs.png) | ![Who reports](docs/charts/who_reports.png) |
-
-More charts: [serious share](docs/charts/serious_share.png), [signals](docs/charts/strongest_signals.png),
-[trend](docs/charts/trend.png).
+-   **Most serious reports:** **RITUXIMAB** (18,392 of 19,110 reports,
+    96.2% serious), then SEMAGLUTIDE (17,932) and RISANKIZUMAB-RZAA
+    (16,809). Cancer and immune-system drugs lead the list: they treat
+    severe illness, so serious outcomes are expected in their reports.
+-   **Most reported drug:** **DUPILUMAB** (148,582 reports), but only
+    **10.8%** are serious. Its most reported problem is itching
+    (PRURITUS, 15.5% of its reports), then atopic dermatitis.
+-   **Weight-loss (GLP-1) drugs are growing fast:** SEMAGLUTIDE went from
+    **3,396 reports in 2025q4 to 10,778 in 2026q3** (3.2x), and
+    ORFORGLIPRON appeared with 2,384 reports. NAUSEA is the most
+    reported problem for both SEMAGLUTIDE and TIRZEPATIDE.
+-   **Consumers now send most reports:** **46.4% to 55.4%** across the
+    four quarters. Their reports are less often serious (36-46%) than
+    doctors' (76-84%), which partly explains why the overall serious
+    share fell from 55.8% to 52.2%.
+-   **Reported far more often than expected:** **MENINGIOMA with
+    MEDROXYPROGESTERONE ACETATE** (11,009 reports) is reported thousands
+    of times more often with this drug than with all other drugs.
 
 ## Architecture
 
 ![Architecture](docs/architecture.png)
 
-1. **Find work:** read FDA's download index; pick a quarter (requested, new, or changed since it was published).
-2. **Ingest (Python):** download the quarter's zip files in parallel and stream each JSON array to gzipped JSON Lines
-   in `landing/` (S3), never loading a file into memory.
-3. **Bronze (PySpark):** read with an explicit nested schema, keep corrupt lines aside, add load metadata.
-4. **Silver (PySpark):** keep the latest version of each report and flatten drugs and reactions with `explode()`.
-5. **Gold (PySpark):** summaries, top reactions, signal ratios, manufacturers, quarterly overview.
-6. **Publish:** run all data checks, then write the quarter's manifest, the single pointer readers follow.
+**Pipeline flow**
 
-Detailed diagram: [`docs/architecture_detailed.png`](docs/architecture_detailed.png).
+1.  **Data Sources** -- openFDA Drug Adverse Events: about 30 zipped
+    JSON files per quarter, listed in FDA's download index.
+2.  **Ingestion** -- Python reads the index, downloads the quarter's
+    files and streams each one into gzipped JSON Lines (one report per
+    line), never loading a whole file into memory.
+3.  **Data Lake** -- The original zips and the JSON Lines land in
+    Amazon S3 (`landing/`) and are never changed.
+4.  **Data Processing** -- Three PySpark jobs build the layers: bronze
+    (explicit nested schema), silver (latest version of each report;
+    drugs and reactions flattened into their own tables; data checks)
+    and gold (the answer tables).
+5.  **Publish** -- After every check passes, one small manifest file
+    per quarter points readers to the new data.
+6.  **Analytics** -- Spark SQL on the gold tables produces the findings
+    and charts.
+
+**Orchestration** -- One Airflow DAG, running in Docker, checks FDA's
+index every week and processes one quarter per run: a new quarter, a
+quarter FDA has changed, or nothing. Each quarter is gigabytes of data
+and several Spark jobs, so Airflow handles the schedule, retries a
+failed step such as a download timeout, skips the run when nothing
+changed, and keeps a history of every run.
+
+See [`docs/architecture_detailed.png`](docs/architecture_detailed.png)
+for the detailed diagram.
 
 ## Tech Stack
 
-| Layer | Tool |
+| Technology | Purpose |
 |---|---|
-| Processing | PySpark 3.5 (DataFrame API + Spark SQL), local mode |
-| Storage | AWS S3 (`s3a://`) with Parquet, partitioned by quarter; or a local folder for development |
-| Ingestion | Python: `requests`, `ijson` (streaming JSON), `boto3` |
-| Orchestration | Apache Airflow 2.11 (LocalExecutor) in Docker Compose, Postgres metadata DB |
-| Analysis | Spark SQL (`sql/analysis.sql`), pandas + matplotlib for charts |
-| Quality | pytest (57 tests, real local Spark), ruff, GitHub Actions CI |
+| Python (requests, ijson, boto3) | Reads FDA's index, downloads the files, streams JSON to JSON Lines, uploads to S3 |
+| Amazon S3 and IAM | The data lake (`landing/`, `bronze/`, `silver/`, `gold/`); least-privilege pipeline user |
+| PySpark 3.5 | The three jobs: bronze, silver and gold (local mode, reads S3 with `s3a://`) |
+| Spark SQL | Gold aggregations and the Key Findings queries |
+| Parquet | Columnar files, partitioned by quarter |
+| Apache Airflow | Schedules and orchestrates the pipeline |
+| Docker Compose | Runs Airflow locally |
+| GitHub Actions | CI: `ruff`, `pytest` (with Java and real local Spark) |
 
 ## Key Features
 
-- **Nested JSON schema:** an explicit `StructType` for reports, drugs, reactions and `openfda` fields; no schema inference over 20 GB.
-- **JSON → JSON Lines:** FDA files are one huge JSON array; `ijson` streams them to line-per-report `.jsonl.gz` so Spark can split the work.
-- **`explode()` flattening:** `posexplode` turns each report's drug list and reaction list into rows, keeping their order.
-- **Partitioned Parquet:** every table is partitioned by `quarter` and written to its own `run_id` folder.
-- **Safe publish with manifests:** readers only follow `_manifests/drug_events/<quarter>.json`, written last; a failed run never changes what is published.
-- **Data checks:** counts must match through every layer, corrupt lines stay under 0.01%, and ≥ 95% of reports must have a suspect drug; failures stop the run.
-- **Window rankings:** `row_number()` keeps the latest report version and ranks top reactions per drug.
-- **Broadcast join:** small per-drug and per-reaction totals are broadcast for the signal ratio ([plan](docs/explain_reaction_signals.txt)).
-- **Backfill:** `scripts/backfill.sh` triggers the DAG once per quarter; the DAG processes one quarter per run.
-- **Automatic reprocessing:** each manifest stores the source fingerprint (files, records, size); when FDA changes it, the next scheduled run reprocesses that quarter and logs the change in `changes.jsonl`.
-- **Tests:** transforms, checks, gold math (hand-computed PRR), quarter logic, manifests, ingestion with a fake FDA, end-to-end publish/skip/rerun/change/failure, and the DAG structure.
+-   **Nested JSON with a fixed schema:** Every report, drug, reaction
+    and FDA name field has an explicit schema, so each quarter loads the
+    same way and Spark never has to scan 20 GB to guess types.
+-   **JSON to JSON Lines:** FDA files are one huge JSON object each.
+    Ingestion streams them into one report per line, so Spark can split
+    the work across tasks.
+-   **Flattening nested lists:** `explode()` turns each report's drug
+    list and reaction list into rows, in their own silver tables.
+-   **Safe publishing:** Each run writes to its own folder. Readers only
+    follow the quarter's manifest, written last, so a failed run never
+    changes the published data.
+-   **Reprocesses when FDA changes data:** Each manifest stores a
+    fingerprint of the quarter (files, reports, size). When FDA's index
+    no longer matches, the next run reprocesses that quarter and logs
+    the change.
+-   **Data checks:** Counts must match through every layer, corrupt
+    lines must stay under 0.01%, and at least 95% of reports must have a
+    suspect drug. A failed check stops the run.
+-   **Spark techniques:** window functions (latest report version, top
+    reactions per drug), a broadcast join for the signal ratio
+    ([query plan](docs/explain_reaction_signals.txt)) and no Python UDFs.
+-   **Tests:** 57 pytest tests with real local Spark, covering
+    transforms, checks, gold math, manifests, ingestion and the full
+    publish, skip, rerun, change and failure paths.
 
 ## Data Layers
 
 ![Data model](docs/data_model.png)
 
-`landing/` holds the original zips and the JSON Lines copies. **Bronze** is one row per report with the nested
-structure intact plus load metadata. **Silver** has three tables: `reports` (one row per report, latest version,
-decoded codes), `report_drugs` (one row per report × drug × role) and `report_reactions` (one row per report ×
-reaction term). **Gold** holds the answer tables: `drug_safety_summary`, `drug_top_reactions`, `reaction_signals`,
-`manufacturer_summary` and `quarterly_overview`.
+`landing/` holds the original zips and the JSON Lines copies. **Bronze**
+is one row per report with the nested structure kept, plus load
+details. **Silver** has three tables: `reports` (one row per report,
+latest version, decoded codes), `report_drugs` (one row per drug in a
+report) and `report_reactions` (one row per reaction). **Gold** holds
+the answer tables: `drug_safety_summary`, `drug_top_reactions`,
+`reaction_signals`, `manufacturer_summary` and `quarterly_overview`.
 
-Per quarter (2026q3): 421,396 reports → 1,229,312 drug rows and 1,339,951 reaction rows in silver. One quarter is
-about 71 MB of bronze Parquet and 23 MB of silver, from roughly 3 GB of zips.
+One quarter (2026q3): 421,396 reports become 1,229,312 drug rows and
+1,339,951 reaction rows in silver; about 71 MB of bronze Parquet and
+23 MB of silver, from about 3 GB of zips.
 
 ## How the Numbers Are Defined
 
-- **A report** is one FAERS case (`safetyreportid`), counted once in its latest version. Quarter = the quarter in
-  which FDA received that version (`receiptdate`), which is how openFDA files the downloads.
-- **Suspect drug:** the reporter marked this drug as the suspect (role 1). Interacting (2), concomitant (3) and
-  not-administered (4) drugs are kept in silver but not counted in the rankings.
-- **Serious:** FDA's `serious = 1`: death, life-threatening, hospitalization, disability, birth defect or another
-  serious outcome.
-- **Signal ratio (PRR):** how many times more often a reaction is reported with this drug than with all other drugs.
-  A ratio of 4 means "this reaction makes up 4× more of this drug's reports than of everyone else's". Ranked by the
-  lower end of its 95% confidence interval, so tiny counts cannot look dramatic. Computed over the last 4 quarters.
-- **Why "DRUG INEFFECTIVE" is not a side effect:** terms like DRUG INEFFECTIVE, OFF LABEL USE, PRODUCT DOSE OMISSION
-  or WRONG PRODUCT ADMINISTERED describe how the drug was used or that it did not work, not a reaction to it. They
-  are kept in silver (`is_side_effect = false`) but left out of side-effect rankings. They were 11.2% of reaction rows
-  in 2025q4.
+-   **Report:** one FAERS case (`safetyreportid`), counted once, in its
+    latest version. A report belongs to the quarter in which FDA
+    received that version (`receiptdate`), which is how openFDA files
+    the downloads.
+-   **Suspect drug:** the reporter marked this drug as the suspected
+    cause (role 1). Concomitant (2), interacting (3) and
+    not-administered (4) drugs are kept in silver but not counted in the
+    rankings.
+-   **Serious:** FDA's `serious = 1`: death, life-threatening,
+    hospitalization, disability, birth defect or another serious
+    outcome.
+-   **Signal ratio (PRR):** how many times more often a reaction is
+    reported with this drug than with all other drugs. A ratio of 4
+    means the reaction makes up 4x more of this drug's reports than of
+    everyone else's. Ranked by the low end of its 95% confidence
+    interval, so tiny counts cannot look dramatic. Uses the last 4
+    quarters.
+-   **Not a side effect:** terms like DRUG INEFFECTIVE, OFF LABEL USE,
+    PRODUCT DOSE OMISSION or WRONG PRODUCT ADMINISTERED describe how a
+    drug was used, not a reaction to it. They are kept in silver
+    (`is_side_effect = false`) but left out of side-effect rankings
+    (11.2% of reaction rows in 2025q4).
 
 ## Data Issues Found and Fixed
 
-Profiled on the full 2025q4 quarter (343,471 reports) before writing the jobs:
+Profiled on the full 2025q4 quarter (343,471 reports) before writing the
+jobs:
 
 | Issue | What was found | Fix |
 |---|---|---|
-| Report versions | 29.7% of reports are version ≥ 2, yet no report id appears twice in a quarter | Keep the latest version per id anyway (window); checks count what was removed (0) |
+| Report versions | 29.7% of reports are version 2 or later, but no report ID appears twice in a quarter | Keep the latest version per ID anyway; the checks count what was removed (0) |
 | Receive vs receipt date | 19.0% of reports have a `receivedate` outside their quarter (all follow-ups) | Quarter by `receiptdate`, documented |
-| Messy drug names | ACETAMINOPHEN appears in 28 spellings; 15.6% of drug rows have no `openfda` match | Name = openfda generic → active substance → product name, uppercased and trimmed; source kept in `drug_name_source` |
+| Messy drug names | ACETAMINOPHEN appears in 28 spellings; 15.6% of drug rows have no FDA name match | Name = FDA generic name, then active substance, then product name; uppercased and trimmed; source kept in `drug_name_source` |
 | Same drug, two names | ORAL SEMAGLUTIDE (3,058 rows) vs SEMAGLUTIDE (1,749) | Small alias table |
-| Drugs listed twice | 112,574 reports list the same drug in the same role more than once (1,555,946 → 1,029,837 rows) | Deduplicate per report × drug × role |
-| Repeated reactions | 6,387 reports repeat a reaction term (1,130,139 → 1,118,982 rows) | Deduplicate per report × term |
+| Drugs listed twice | 112,574 reports list the same drug in the same role more than once (1,555,946 to 1,029,837 rows) | Remove duplicates per report, drug and role |
+| Repeated reactions | 6,387 reports repeat a reaction term (1,130,139 to 1,118,982 rows) | Remove duplicates per report and term |
 | Non-side-effect terms | 125,751 reaction rows (11.2%); 26,071 reports contain only such terms | `is_side_effect` flag |
-| Age units | Ages in decades, years, months, weeks, days and hours; 60.7% of reports have an age; 1 age > 120 years | Convert to years; > 120 → NULL |
-| Coded fields | Sex, reporter type, outcome and drug role are numeric codes (incl. an undocumented role 4) | Decoded with lookup maps; role 4 = "not administered" |
+| Age units | Ages in decades, years, months, weeks, days and hours; 60.7% of reports have an age; 1 age over 120 years | Convert to years; over 120 becomes NULL |
+| Coded fields | Sex, reporter type, outcome and drug role are numeric codes, including an undocumented role 4 | Decoded with lookup maps; role 4 = "not administered" |
 
-## pandas vs PySpark
+## Why PySpark: pandas vs PySpark
 
-Same work in both engines: read the JSON Lines, keep the latest version of each report, flatten the drug list, keep
-suspect drugs, normalize names and compute `drug_safety_summary`. Median wall time, each run in a fresh process; 4 CPUs,
-pandas capped at 12 GB of memory, Spark `local[*]` with a 6 GB driver ([full results](benchmarks/results.md)).
+The same work in both: read the JSON Lines, keep the latest version of
+each report, flatten the drug list, keep suspect drugs, clean names and
+build `drug_safety_summary`. Median time, 4 CPUs, pandas limited to
+12 GB of memory, Spark with a 6 GB driver
+([full results](benchmarks/results.md)).
 
-| Input | Reports | Size (.jsonl.gz) | pandas time | pandas peak RAM | Spark time | Same result? |
+| Input | Reports | Size (.jsonl.gz) | pandas time | pandas memory | Spark time | Same result? |
 |---|---|---|---|---|---|---|
 | 1 file | 12,000 | 0.16 GB | 13.9 s | 3,733 MB | 13.2 s | yes, row by row |
 | 5 files | 60,000 | 0.72 GB | 62.3 s | 10,537 MB | 20.3 s | yes, row by row |
-| 1 quarter | 421,396 | 3.01 GB | out of memory | > 12 GB | 50.4 s | n/a |
-| 4 quarters | 1,514,611 | 11.27 GB | out of memory | > 12 GB | 143.0 s | n/a |
+| 1 quarter | 421,396 | 3.01 GB | out of memory | over 12 GB | 50.4 s | n/a |
+| 4 quarters | 1,514,611 | 11.27 GB | out of memory | over 12 GB | 143.0 s | n/a |
 
-On one file the two are even, because Spark pays for starting the JVM. From 5 files on, pandas is 3× slower and needs
-about 10.5 GB of RAM for 60,000 reports; a full quarter does not fit in 12 GB, while Spark finishes all four quarters in
-under 2.5 minutes with a fixed 6 GB heap.
+On one file the two are even, because Spark has to start up first. From
+5 files on, pandas is 3x slower and needs 10.5 GB of memory for 60,000
+reports. A full quarter does not fit in 12 GB, while Spark finishes all
+four quarters in under 2.5 minutes with the same 6 GB.
 
 ## Validation Results
 
-| Check | Result |
-|---|---|
-| Reports per quarter, index = landing = bronze = silver | 343,471 / 360,797 / 388,947 / 421,396, all equal at every layer; 0 corrupt lines |
-| Totals vs openFDA API (by receipt date) | 2025q4 and 2026q3 match exactly (0.00% difference) |
-| Top-10 reactions vs API | ADALIMUMAB 9/10, SEMAGLUTIDE 8/10, METFORMIN HYDROCHLORIDE 6/10 terms shared ([details](docs/validation.md)) |
-| **Rerun test** | 2025q4 reprocessed with `force_reload`: gold tables identical row by row, manifest points to the new run |
-| **Skip test** | Scheduled run with all quarters published and unchanged: skipped at `check_published` in 2.7 s |
-| **Change test** | 2026q1 fingerprint edited (`records` − 1): next run picked it as `changed`, reprocessed it, wrote `changes.jsonl` |
-| **Failure test** | Silver check forced to fail: run stopped with `DataCheckError`, manifest unchanged, old run still published |
-| Backfill (Airflow) | New quarter incl. download: 549–581 s; reprocess of a landed quarter: 201–270 s |
-| Tests and lint | 57 tests pass (also inside the Airflow image), `ruff` clean |
+The project was run end to end on four full quarters (2025q4-2026q3),
+FDA export of 2026-12-14:
 
-The API's totals by `receivedate` are 7.6% (2025q4) and 19.5% (2026q3) lower than ours because `receivedate` is the
-date of the first version; follow-ups land in later quarters. Top-10 differences come from scope: the API counts a
-reaction for any drug role and cannot exclude concomitant drugs, so METFORMIN (often a concomitant drug) differs most.
+-   **Report counts match at every layer:** FDA index = landing = bronze
+    = silver for every quarter (343,471 / 360,797 / 388,947 / 421,396);
+    0 corrupt lines.
+-   **Totals match FDA's API exactly:** 2025q4 and 2026q3, counted by
+    receipt date (0.00% difference). By receive date the API is 7.6% and
+    19.5% lower, because `receivedate` is the date of the first version
+    and follow-ups land in later quarters.
+-   **Top-10 reactions match FDA's API:** ADALIMUMAB 9 of 10 terms,
+    SEMAGLUTIDE 8 of 10, METFORMIN HYDROCHLORIDE 6 of 10. The API counts
+    every drug role, so a drug often taken alongside others (metformin)
+    differs most ([details](docs/validation.md)).
+-   **Rerun:** 2025q4 reprocessed with `force_reload`: gold tables
+    identical row by row, manifest points to the new run.
+-   **Skip:** scheduled run with every quarter published and unchanged:
+    skipped at `check_published` in 2.7 s.
+-   **Change:** 2026q1 fingerprint edited by hand: the next run picked it
+    as changed, reprocessed it and logged it in `changes.jsonl`.
+-   **Failure:** a silver check forced to fail: run stopped, manifest
+    unchanged, old data still published.
+-   **Run time (Airflow):** new quarter including download 549-581 s;
+    reprocessing a quarter already in S3 201-270 s.
+-   **All 57 tests pass** (also inside the Airflow image), and `ruff` is
+    clean.
 
 ## Getting Started
 
-You need Python 3.11, Java 17 and Docker. Step-by-step setup for AWS S3, VS Code and Airflow is in
-[`SETUP.md`](SETUP.md); daily operations and troubleshooting are in [`RUNBOOK.md`](RUNBOOK.md).
+Full instructions are in [`SETUP.md`](SETUP.md): create the S3 bucket and
+IAM user (`aws/`), install Python 3.11, Java 17 and Docker, copy
+`.env.example` to `.env`, then:
 
-```bash
-python3.11 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-pytest
+``` bash
+docker compose up -d --build
 ```
 
-```bash
-cp .env.example .env   # then fill in your bucket and keys
-docker compose build && docker compose up -d   # Airflow UI on http://localhost:8080
-```
+Open <http://localhost:8080> and trigger the
+`drug_events_quarterly_pipeline` DAG.
+[`RUNBOOK.md`](RUNBOOK.md) explains how to rerun, backfill, and detect
+and fix problems.
 
 ## Repository Structure
 
-```
-airflow/          Dockerfile and the DAG (drug_events_quarterly_pipeline)
-src/drug_safety/  ingest/, spark/ (bronze, silver, gold jobs), storage/ (lake + manifests), pipeline, analysis, validate
-sql/              Spark SQL for the findings
-tests/            pytest suite and a small hand-made fixture
-benchmarks/       pandas vs PySpark benchmark and its results
-scripts/          backfill, S3 jars, S3 connection check
-aws/              least-privilege IAM policy (placeholders)
-docs/             diagrams, charts, findings, validation, Spark plan
+``` text
+Drug-Side-Effects-Platform/
+├── airflow/                       # Dockerfile and the DAG (drug_events_quarterly_pipeline)
+├── src/drug_safety/ingest/        # FDA index, quarter choice, download, JSON to JSON Lines
+├── src/drug_safety/spark/         # Bronze, silver and gold jobs, schemas, transforms, checks
+├── src/drug_safety/storage/       # Data lake paths and manifests
+├── sql/analysis.sql               # Spark SQL for the findings
+├── benchmarks/                    # pandas vs PySpark benchmark and results
+├── aws/                           # IAM policy
+├── tests/                         # pytest and a small hand-made fixture
+├── scripts/                       # Backfill, S3 jars, S3 connection check
+├── docs/                          # Diagrams, charts, findings, validation
+├── docker-compose.yaml
+├── SETUP.md
+└── RUNBOOK.md
 ```
 
 ## Limitations and Next Steps
 
-- **A report does not prove the drug caused the problem.** It means someone suspected it.
-- Reporting is voluntary, so most side effects are never reported.
-- Popular drugs get more reports just because more people take them. That is why the project uses shares and ratios,
-  not only counts.
-- News, lawsuits and company programs can cause bursts of reports (e.g. ETONOGESTREL: 379 → 10,151 reports per quarter).
-- The same case can be reported twice by different senders; FAERS ids do not catch that.
-- Drug names depend on FDA's `openfda` matching; 2–3% of drug rows fall back to free-text product names.
-- Spark runs in local mode. The same jobs would run on AWS Glue, EMR or Databricks with configuration changes only.
-- Next steps: MedDRA grouping of reaction terms, cross-sender duplicate detection, and a dashboard on the gold tables.
-
+-   **A report is not proof:** it means someone suspected the drug, not
+    that the drug caused the problem.
+-   **Most side effects are never reported:** reporting is voluntary.
+-   **Popular drugs get more reports:** more people take them. That is
+    why the project uses shares and ratios, not only counts.
+-   **Bursts of reports:** news, lawsuits and company programs can cause
+    sudden jumps (ETONOGESTREL: 379 to 10,151 reports per quarter).
+-   **Some extreme ratios are not real signals:** a few small drugs get
+    huge ratios from batches of about 50 reports that list the same
+    drugs and one unusual term, and some FAERS "drugs" are devices
+    (e.g. COPPER for a copper IUD). The findings show these separately.
+-   **Duplicate cases:** the same case can be sent by two different
+    senders; FAERS IDs do not catch that. Next step: cross-sender
+    duplicate detection.
+-   **Drug names depend on FDA's matching:** 2-3% of drug rows fall back
+    to free-text product names.
+-   **Spark runs in local mode:** the same jobs would run on AWS Glue,
+    EMR or Databricks with configuration changes only.
+-   **Next steps:** group reaction terms (MedDRA) and add a dashboard on
+    the gold tables.
 
 ## Author
 
