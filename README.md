@@ -224,33 +224,17 @@ Drug-Side-Effects-Platform/
 ## Limitations and Next Steps
 
 -   **Reports, not proof:** a report means someone suspected the drug,
-    not that it caused the problem. The findings show where to look, not
-    what is proven.
--   **No usage numbers:** FDA data does not say how many people take
-    each drug, so a popular drug always gets more reports. **Next step:**
-    join Medicare Part D prescription counts (CMS) to get reports per
-    100,000 patients.
--   **Bursts from news and lawsuits:** ETONOGESTREL went from 379 to
-    10,151 reports per quarter within nine months. **Next step:** flag drugs whose
-    reports jump more than 3x in a quarter, so a spike is reviewed
-    before it is trusted.
--   **The same case sent twice:** a doctor and the drug company can both
-    report the same patient, and FDA gives them different IDs. **Next
-    step:** match reports on age, sex, date, drugs and reactions to
-    find likely duplicates.
--   **Similar problems counted separately:** NAUSEA, VOMITING and
-    DIARRHOEA are separate terms, so a stomach problem is spread across
-    several rows. **Next step:** group terms with FDA's medical
-    dictionary (MedDRA).
--   **Hand-built publishing:** the manifest files do what table formats
-    like **Delta Lake** or **Apache Iceberg** do for you. **Next step:**
-    move the gold tables to Iceberg to get the same safety plus history
-    of every version.
--   **Spark runs on one machine:** four quarters take 2.5 minutes, but
-    the full history since 2004 (21 million reports) is too much for one
-    laptop.
-    **Next step:** run the same jobs on **AWS EMR or Glue**; only the
-    settings change, not the code.
+    not that it caused the problem.
+-   **No usage numbers:** popular drugs get more reports because more
+    people take them. Next step: add prescription counts to get reports
+    per patient.
+-   **Same case reported twice:** a doctor and a drug company can report
+    the same patient under different IDs. Next step: find likely
+    duplicates.
+-   **Similar problems counted separately:** NAUSEA and VOMITING are
+    separate terms. Next step: group related terms.
+-   **Runs on one machine:** Spark runs in local mode. Next step: run the
+    same jobs on AWS EMR or Glue.
 
 ## Author
 
