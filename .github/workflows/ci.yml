@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AIRFLOW_VERSION: "2.11.0"
+      PYTHON_VERSION: "3.11"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      # PySpark needs a JVM for the Spark tests
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          # Airflow (for the DAG test), pinned with Airflow's official constraints
+          pip install "apache-airflow==${AIRFLOW_VERSION}" \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+          pip install "pyspark==3.5.5"   # keep the pinned version after the constraints install
+
+      - name: Ruff
+        run: ruff check .
+
+      - name: Pytest
+        run: |
+          export AIRFLOW_HOME="$RUNNER_TEMP/airflow"
+          airflow db migrate >/dev/null
+          pytest -q

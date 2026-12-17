@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Pipeline: one quarter (local, no Airflow)",
+      "type": "debugpy", "request": "launch", "module": "drug_safety.pipeline",
+      "args": ["--quarter", "2025q4"], "envFile": "${workspaceFolder}/.env",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }, "console": "integratedTerminal"
+    },
+    {
+      "name": "Pipeline: dev sample (2 files, ./lake-dev)",
+      "type": "debugpy", "request": "launch", "module": "drug_safety.pipeline",
+      "args": ["--quarter", "2025q4", "--max-files", "2", "--min-reports", "1000"],
+      "env": { "PYTHONPATH": "${workspaceFolder}/src", "LAKE_URI": "${workspaceFolder}/lake-dev" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Key Findings (analysis)",
+      "type": "debugpy", "request": "launch", "module": "drug_safety.analysis",
+      "envFile": "${workspaceFolder}/.env", "env": { "PYTHONPATH": "${workspaceFolder}/src" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "pytest (all)",
+      "type": "debugpy", "request": "launch", "module": "pytest", "args": ["-q"],
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }, "console": "integratedTerminal"
+    }
+  ]
+}

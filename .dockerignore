@@ -1,0 +1,11 @@
+.env
+.venv
+venv
+lake
+lake-*
+logs
+jars
+benchmarks/data
+**/__pycache__
+.pytest_cache
+.ruff_cache

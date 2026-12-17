@@ -1,0 +1,41 @@
+# secrets
+.env
+*.pem
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+# spark / data (never commit data or Spark output)
+lake/
+lake-*/
+metastore_db/
+derby.log
+spark-warehouse/
+spark-local/
+*.parquet
+*.jsonl.gz
+*.json.zip
+jars/
+# airflow
+logs/
+airflow/logs/
+airflow/plugins/
+# benchmark scratch
+benchmarks/data/
+# editors / OS
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+# local notebooks (Phase 0 profiling is not committed)
+*.ipynb
+.ipynb_checkpoints/

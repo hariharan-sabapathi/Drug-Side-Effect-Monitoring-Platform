@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1180" width="1800" height="1180">
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1d2433" flood-opacity="0.10"/></filter><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L14,6 L0,12 Z" fill="#2b2f36"/></marker></defs>
+<rect width="1800" height="1180" fill="#fff"/>
+<text x="45" y="68" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#1d2433" text-anchor="start">Drug Side Effects Platform · Data Layers</text>
+<text x="45" y="102" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#5b6472" text-anchor="start">Parquet in S3, built by 3 PySpark jobs. Partitioned by quarter, so any quarter can be reprocessed on its own.</text>
+<g filter="url(#sh)"><rect x="70" y="170" width="470" height="426" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M70,222 V184 Q70,170 84,170 H526 Q540,170 540,184 V222 Z" fill="#B87333"/>
+<text x="88" y="203" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="start">bronze/reports</text>
+<text x="522" y="203" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffffdd" text-anchor="end">BRONZE</text>
+<rect x="71" y="232" width="468" height="30" fill="#f7f9fb"/>
+<rect x="82" y="239" width="38" height="17" rx="4" fill="#EAF2FD"/>
+<text x="101" y="252" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F5FBF" text-anchor="middle">PART</text>
+<text x="130" y="252" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" fill="#1d2433" text-anchor="start">quarter</text>
+<text x="524" y="252" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="130" y="282" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">safetyreportid</text>
+<text x="524" y="282" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<rect x="71" y="292" width="468" height="30" fill="#f7f9fb"/>
+<text x="130" y="312" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">safetyreportversion</text>
+<text x="524" y="312" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="130" y="342" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">receivedate</text>
+<text x="524" y="342" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<rect x="71" y="352" width="468" height="30" fill="#f7f9fb"/>
+<text x="130" y="372" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">serious, seriousnessdeath …</text>
+<text x="524" y="372" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="130" y="402" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">primarysource</text>
+<text x="524" y="402" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">struct</text>
+<rect x="71" y="412" width="468" height="30" fill="#f7f9fb"/>
+<text x="130" y="432" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">patient.patientonsetage …</text>
+<text x="524" y="432" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">struct</text>
+<text x="130" y="462" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">patient.drug</text>
+<text x="524" y="462" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">array&lt;struct&gt;</text>
+<rect x="71" y="472" width="468" height="30" fill="#f7f9fb"/>
+<text x="130" y="492" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">patient.reaction</text>
+<text x="524" y="492" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">array&lt;struct&gt;</text>
+<text x="130" y="522" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">source_file</text>
+<text x="524" y="522" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<rect x="71" y="532" width="468" height="30" fill="#f7f9fb"/>
+<text x="130" y="552" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">ingested_at</text>
+<text x="524" y="552" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">timestamp</text>
+<text x="86" y="584" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5b6472" text-anchor="start">One row per report · nested, as FDA sends it · explicit schema</text>
+<g filter="url(#sh)"><rect x="665" y="170" width="470" height="396" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M665,222 V184 Q665,170 679,170 H1121 Q1135,170 1135,184 V222 Z" fill="#6B7580"/>
+<text x="683" y="203" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="start">silver/reports</text>
+<text x="1117" y="203" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffffdd" text-anchor="end">SILVER</text>
+<rect x="666" y="232" width="468" height="30" fill="#f7f9fb"/>
+<rect x="677" y="239" width="38" height="17" rx="4" fill="#FFF4D6"/>
+<text x="696" y="252" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#A67C00" text-anchor="middle">KEY</text>
+<text x="725" y="252" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" fill="#1d2433" text-anchor="start">safetyreportid</text>
+<text x="1119" y="252" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<rect x="677" y="269" width="38" height="17" rx="4" fill="#EAF2FD"/>
+<text x="696" y="282" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F5FBF" text-anchor="middle">PART</text>
+<text x="725" y="282" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" fill="#1d2433" text-anchor="start">quarter</text>
+<text x="1119" y="282" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<rect x="666" y="292" width="468" height="30" fill="#f7f9fb"/>
+<text x="725" y="312" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">receive_date</text>
+<text x="1119" y="312" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">date</text>
+<text x="725" y="342" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">is_serious</text>
+<text x="1119" y="342" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">boolean</text>
+<rect x="666" y="352" width="468" height="30" fill="#f7f9fb"/>
+<text x="725" y="372" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">is_death, is_hospitalization</text>
+<text x="1119" y="372" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">boolean</text>
+<text x="725" y="402" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">reporter_type</text>
+<text x="1119" y="402" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<rect x="666" y="412" width="468" height="30" fill="#f7f9fb"/>
+<text x="725" y="432" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">country</text>
+<text x="1119" y="432" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="725" y="462" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">patient_age_years</text>
+<text x="1119" y="462" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">double</text>
+<rect x="666" y="472" width="468" height="30" fill="#f7f9fb"/>
+<text x="725" y="492" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">patient_sex</text>
+<text x="1119" y="492" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="725" y="522" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">drug_count, reaction_count</text>
+<text x="1119" y="522" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">int</text>
+<text x="681" y="554" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5b6472" text-anchor="start">One row per report · codes decoded · latest version only · checked</text>
+<g filter="url(#sh)"><rect x="1260" y="170" width="470" height="246" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M1260,222 V184 Q1260,170 1274,170 H1716 Q1730,170 1730,184 V222 Z" fill="#1F3A68"/>
+<text x="1278" y="203" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="start">silver/report_drugs</text>
+<text x="1712" y="203" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffffdd" text-anchor="end">CHILD</text>
+<rect x="1261" y="232" width="468" height="30" fill="#f7f9fb"/>
+<rect x="1272" y="239" width="38" height="17" rx="4" fill="#FFF4D6"/>
+<text x="1291" y="252" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#A67C00" text-anchor="middle">KEY</text>
+<text x="1320" y="252" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" fill="#1d2433" text-anchor="start">safetyreportid</text>
+<text x="1714" y="252" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="1320" y="282" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">drug_name</text>
+<text x="1714" y="282" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<rect x="1261" y="292" width="468" height="30" fill="#f7f9fb"/>
+<text x="1320" y="312" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">drug_role</text>
+<text x="1714" y="312" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="1320" y="342" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">manufacturer</text>
+<text x="1714" y="342" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<rect x="1261" y="352" width="468" height="30" fill="#f7f9fb"/>
+<text x="1320" y="372" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">indication</text>
+<text x="1714" y="372" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="1276" y="404" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5b6472" text-anchor="start">explode(patient.drug) · one row per drug in a report</text>
+<g filter="url(#sh)"><rect x="1260" y="470" width="470" height="216" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M1260,522 V484 Q1260,470 1274,470 H1716 Q1730,470 1730,484 V522 Z" fill="#1F3A68"/>
+<text x="1278" y="503" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="start">silver/report_reactions</text>
+<text x="1712" y="503" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffffdd" text-anchor="end">CHILD</text>
+<rect x="1261" y="532" width="468" height="30" fill="#f7f9fb"/>
+<rect x="1272" y="539" width="38" height="17" rx="4" fill="#FFF4D6"/>
+<text x="1291" y="552" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#A67C00" text-anchor="middle">KEY</text>
+<text x="1320" y="552" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" fill="#1d2433" text-anchor="start">safetyreportid</text>
+<text x="1714" y="552" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="1320" y="582" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">reaction_term</text>
+<text x="1714" y="582" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<rect x="1261" y="592" width="468" height="30" fill="#f7f9fb"/>
+<text x="1320" y="612" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">reaction_outcome</text>
+<text x="1714" y="612" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">string</text>
+<text x="1320" y="642" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start">is_side_effect</text>
+<text x="1714" y="642" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#7a8494" text-anchor="end">boolean</text>
+<text x="1276" y="674" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5b6472" text-anchor="start">explode(patient.reaction) · one row per reaction</text>
+<line x1="540" y1="300" x2="661" y2="300" stroke="#2b2f36" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="600" y="285" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#5b6472" text-anchor="middle">flatten · decode</text>
+<text x="600" y="325" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#5b6472" text-anchor="middle">dedup versions</text>
+<text x="600" y="343" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#5b6472" text-anchor="middle">DQ checks</text>
+<path d="M1135,262 H1256" fill="none" stroke="#8a94a6" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<path d="M1198,262 V560 H1256" fill="none" stroke="#8a94a6" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="1210" y="440" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#5b6472" text-anchor="start">linked by safetyreportid</text>
+<line x1="900" y1="566" x2="900" y2="800" stroke="#2b2f36" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="885" y="636" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#5b6472" text-anchor="end">joins on safetyreportid · suspect drugs only</text>
+<text x="885" y="658" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#5b6472" text-anchor="end">aggregations (Spark SQL) · window rankings</text>
+<text x="70" y="828" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1d2433" text-anchor="start">Gold tables (the answers)</text>
+<g filter="url(#sh)"><rect x="70" y="850" width="530" height="110" rx="14" fill="#fff" stroke="#F2B705" stroke-width="2"/></g>
+<text x="90" y="886" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700" fill="#1d2433" text-anchor="start">drug_safety_summary</text>
+<text x="90" y="912" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#A67C00" text-anchor="start">Grain: quarter × drug</text>
+<text x="90" y="936" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5b6472" text-anchor="start">reports · serious reports · serious share · deaths · rank</text>
+<g filter="url(#sh)"><rect x="630" y="850" width="530" height="110" rx="14" fill="#fff" stroke="#F2B705" stroke-width="2"/></g>
+<text x="650" y="886" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700" fill="#1d2433" text-anchor="start">drug_top_reactions</text>
+<text x="650" y="912" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#A67C00" text-anchor="start">Grain: quarter × drug × reaction</text>
+<text x="650" y="936" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5b6472" text-anchor="start">reports · share of the drug's reports · top-10 rank</text>
+<g filter="url(#sh)"><rect x="1190" y="850" width="530" height="110" rx="14" fill="#fff" stroke="#F2B705" stroke-width="2"/></g>
+<text x="1210" y="886" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700" fill="#1d2433" text-anchor="start">reaction_signals</text>
+<text x="1210" y="912" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#A67C00" text-anchor="start">Grain: drug × reaction (last 4 quarters)</text>
+<text x="1210" y="936" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5b6472" text-anchor="start">how many times more often than with all other drugs</text>
+<g filter="url(#sh)"><rect x="70" y="980" width="530" height="110" rx="14" fill="#fff" stroke="#F2B705" stroke-width="2"/></g>
+<text x="90" y="1016" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700" fill="#1d2433" text-anchor="start">manufacturer_summary</text>
+<text x="90" y="1042" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#A67C00" text-anchor="start">Grain: quarter × manufacturer</text>
+<text x="90" y="1066" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5b6472" text-anchor="start">reports · serious share · drugs with most reports</text>
+<g filter="url(#sh)"><rect x="630" y="980" width="530" height="110" rx="14" fill="#fff" stroke="#F2B705" stroke-width="2"/></g>
+<text x="650" y="1016" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700" fill="#1d2433" text-anchor="start">quarterly_overview</text>
+<text x="650" y="1042" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#A67C00" text-anchor="start">Grain: quarter</text>
+<text x="650" y="1066" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5b6472" text-anchor="start">reports · serious share · who reported (doctor, consumer …)</text>
+<text x="70" y="1140" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">PART = partition column (folder) · KEY = report id · CHILD = one row per item in a nested list · suspect drug = the drug the reporter thinks caused the problem</text>
+</svg>

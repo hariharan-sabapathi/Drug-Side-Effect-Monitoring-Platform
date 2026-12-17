@@ -1,0 +1,51 @@
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListTheLakeBucket",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": "arn:aws:s3:::hari-drug-side-effects-platform"
+    },
+    {
+      "Sid": "ReadWriteLakeLayers",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": [
+        "arn:aws:s3:::hari-drug-side-effects-platform/landing/*",
+        "arn:aws:s3:::hari-drug-side-effects-platform/bronze/*",
+        "arn:aws:s3:::hari-drug-side-effects-platform/silver/*",
+        "arn:aws:s3:::hari-drug-side-effects-platform/gold/*",
+        "arn:aws:s3:::hari-drug-side-effects-platform/_manifests/*"
+      ]
+    },
+    {
+      "Sid": "DeleteOnlyOldRunFolders",
+      "Effect": "Allow",
+      "Action": ["s3:DeleteObject"],
+      "Resource": [
+        "arn:aws:s3:::hari-drug-side-effects-platform/bronze/*",
+        "arn:aws:s3:::hari-drug-side-effects-platform/silver/*",
+        "arn:aws:s3:::hari-drug-side-effects-platform/gold/*"
+      ]
+    },
+    {
+      "Sid": "S3aMultipartUploads",
+      "Effect": "Allow",
+      "Action": ["s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"],
+      "Resource": [
+        "arn:aws:s3:::hari-drug-side-effects-platform/landing/*",
+        "arn:aws:s3:::hari-drug-side-effects-platform/bronze/*",
+        "arn:aws:s3:::hari-drug-side-effects-platform/silver/*",
+        "arn:aws:s3:::hari-drug-side-effects-platform/gold/*"
+      ]
+    },
+    {
+      "Sid": "S3aListUploads",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucketMultipartUploads"],
+      "Resource": "arn:aws:s3:::hari-drug-side-effects-platform"
+    }
+  ]
+}

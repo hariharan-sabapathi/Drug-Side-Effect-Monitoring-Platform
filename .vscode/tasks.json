@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "1. Tests (pytest)", "type": "shell", "command": "${workspaceFolder}/.venv/bin/pytest -q", "group": "test" },
+    { "label": "2. Lint (ruff)", "type": "shell", "command": "${workspaceFolder}/.venv/bin/ruff check ." },
+    { "label": "3. Check AWS / S3 setup", "type": "shell", "command": "set -a && . ./.env && set +a && ${workspaceFolder}/.venv/bin/python scripts/check_s3.py" },
+    { "label": "4. Pipeline: one quarter on laptop (no Airflow)", "type": "shell",
+      "command": "set -a && . ./.env && set +a && ${workspaceFolder}/.venv/bin/python -m drug_safety.pipeline --quarter ${input:quarter}" },
+    { "label": "5. Docker: build + start Airflow", "type": "shell", "command": "docker compose up -d --build" },
+    { "label": "6. Docker: stop Airflow", "type": "shell", "command": "docker compose down" },
+    { "label": "7. Backfill 2025q4..2026q3 (Airflow)", "type": "shell", "command": "scripts/backfill.sh 2025q4 2026q3" },
+    { "label": "8. Key Findings (Spark SQL + charts)", "type": "shell",
+      "command": "set -a && . ./.env && set +a && ${workspaceFolder}/.venv/bin/python -m drug_safety.analysis" },
+    { "label": "9. Validate vs openFDA API", "type": "shell",
+      "command": "set -a && . ./.env && set +a && ${workspaceFolder}/.venv/bin/python -m drug_safety.validate" },
+    { "label": "10. Benchmark pandas vs PySpark", "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python benchmarks/run_benchmark.py --landing ${input:landing}" }
+  ],
+  "inputs": [
+    { "id": "quarter", "type": "promptString", "description": "Quarter (e.g. 2025q4)", "default": "2025q4" },
+    { "id": "landing", "type": "promptString", "description": "Local landing folder with .jsonl.gz files", "default": "./lake/landing/drug_events" }
+  ]
+}

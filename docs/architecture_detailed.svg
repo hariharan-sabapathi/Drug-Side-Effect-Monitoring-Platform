@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1090" width="2000" height="1090">
+<defs>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1d2433" flood-opacity="0.10"/></filter>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L14,6 L0,12 Z" fill="#2b2f36"/></marker>
+<marker id="ahb" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L14,6 L0,12 Z" fill="#1F7AE0"/></marker>
+<g id="arm"><line x1="0" y1="-14" x2="0" y2="-62"/><polyline points="-17,-50 0,-36 17,-50"/></g>
+<g id="flake"><use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)" stroke-width="6"/></g>
+</defs>
+<rect width="2000" height="1090" fill="#fff"/>
+<text x="45" y="70" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800" fill="#1d2433" text-anchor="start">Drug Side Effects Platform</text>
+<text x="45" y="104" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#5b6472" text-anchor="start">Which drugs have the most serious side-effect reports, and what are the most common problems reported for each drug?</text>
+<rect x="1864" y="55" width="91" height="38" rx="19" fill="#f3f5f8" stroke="#dfe4ea"/>
+<text x="1909.5" y="80" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#1d2433" text-anchor="middle">Docker</text>
+<rect x="1753" y="55" width="101" height="38" rx="19" fill="#f3f5f8" stroke="#dfe4ea"/>
+<text x="1803.5" y="80" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#1d2433" text-anchor="middle">Airflow</text>
+<rect x="1652" y="55" width="91" height="38" rx="19" fill="#f3f5f8" stroke="#dfe4ea"/>
+<text x="1697.5" y="80" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#1d2433" text-anchor="middle">AWS S3</text>
+<rect x="1541" y="55" width="101" height="38" rx="19" fill="#f3f5f8" stroke="#dfe4ea"/>
+<text x="1591.5" y="80" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#1d2433" text-anchor="middle">Parquet</text>
+<rect x="1411" y="55" width="120" height="38" rx="19" fill="#f3f5f8" stroke="#dfe4ea"/>
+<text x="1471.0" y="80" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#1d2433" text-anchor="middle">Spark SQL</text>
+<rect x="1300" y="55" width="101" height="38" rx="19" fill="#f3f5f8" stroke="#dfe4ea"/>
+<text x="1350.5" y="80" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#1d2433" text-anchor="middle">PySpark</text>
+<rect x="1199" y="55" width="91" height="38" rx="19" fill="#f3f5f8" stroke="#dfe4ea"/>
+<text x="1244.5" y="80" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#1d2433" text-anchor="middle">Python</text>
+<rect x="28" y="152" width="928" height="443" rx="22" fill="#f7f9fb" stroke="#dde3ea" stroke-width="1.5"/>
+<text x="50" y="185" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#2b2f36" text-anchor="start">INGEST · Python · lands the FDA files in S3</text>
+<rect x="978" y="152" width="928" height="443" rx="22" fill="#fdf2ec" stroke="#f6cdb8" stroke-width="1.5"/>
+<text x="1000" y="185" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#B8430F" text-anchor="start">PROCESS · PySpark jobs · bronze → silver → gold in S3 (Parquet)</text>
+<g filter="url(#sh)"><rect x="50" y="222" width="262" height="355" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M50,246 V236 Q50,222 64,222 H298 Q312,222 312,236 V246 Z" fill="#2C6CB0"/>
+<text x="181" y="274" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#2C6CB0" text-anchor="middle">SOURCE</text>
+<rect x="141.0" y="297" width="80" height="60" rx="8" fill="#fff" stroke="#2C6CB0" stroke-width="3"/>
+<rect x="141.0" y="297" width="80" height="16" rx="8" fill="#2C6CB0"/>
+<circle cx="152.0" cy="305" r="3" fill="#FF5F56"/>
+<circle cx="162.0" cy="305" r="3" fill="#FFBD2E"/>
+<circle cx="172.0" cy="305" r="3" fill="#27C93F"/>
+<circle cx="181.0" cy="335" r="15" fill="none" stroke="#2C6CB0" stroke-width="2.5"/>
+<ellipse cx="181.0" cy="335" rx="7" ry="15" fill="none" stroke="#2C6CB0" stroke-width="2"/>
+<line x1="166.0" y1="335" x2="196.0" y2="335" stroke="#2C6CB0" stroke-width="2"/>
+<text x="181" y="392" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1d2433" text-anchor="middle">openFDA</text>
+<text x="181" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">FAERS drug adverse events</text>
+<text x="181" y="451" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">~30 zipped JSON files per quarter</text>
+<text x="181" y="476" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">21M reports since 2004</text>
+<rect x="66" y="525" width="230" height="32" rx="7" fill="#fff" stroke="#e3e7ec"/>
+<text x="181" y="546" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="400" fill="#2b2f36" text-anchor="middle">open.fda.gov</text>
+<g filter="url(#sh)"><rect x="360" y="222" width="262" height="355" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M360,246 V236 Q360,222 374,222 H608 Q622,222 622,236 V246 Z" fill="#3776AB"/>
+<text x="491" y="274" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#3776AB" text-anchor="middle">INGESTION</text>
+<rect x="461.0" y="297" width="60" height="60" rx="13" fill="#3776AB"/>
+<g stroke="#FFD43B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="491.0" y1="310" x2="491.0" y2="335"/><polyline points="480.0,325 491.0,336 502.0,325"/><line x1="475.0" y1="345" x2="507.0" y2="345"/></g>
+<text x="491" y="392" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1d2433" text-anchor="middle">Python Ingestion</text>
+<text x="491" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">triggered by Airflow</text>
+<text x="491" y="451" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">downloads + unzips each file</text>
+<text x="491" y="476" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">JSON → JSON Lines → S3</text>
+<rect x="376" y="525" width="230" height="32" rx="7" fill="#fff" stroke="#e3e7ec"/>
+<text x="491" y="546" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="400" fill="#2b2f36" text-anchor="middle">ingest/</text>
+<g filter="url(#sh)"><rect x="670" y="222" width="262" height="355" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M670,246 V236 Q670,222 684,222 H918 Q932,222 932,236 V246 Z" fill="#4C9A2A"/>
+<text x="801" y="274" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#4C9A2A" text-anchor="middle">LANDING</text>
+<g transform="translate(769.0,293)" stroke="#4C9A2A" stroke-width="4" fill="none" stroke-linejoin="round"><ellipse cx="32" cy="12" rx="28" ry="8"/><path d="M4,12 L11,60 Q32,70 53,60 L60,12"/><line x1="32" y1="28" x2="56" y2="40" stroke-width="3"/><circle cx="32" cy="28" r="4" fill="#4C9A2A"/></g>
+<text x="801" y="392" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1d2433" text-anchor="middle">AWS S3</text>
+<text x="801" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">original ZIPs + JSON Lines</text>
+<text x="801" y="451" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">kept as is, never changed</text>
+<text x="801" y="476" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">least-privilege IAM</text>
+<rect x="686" y="525" width="230" height="32" rx="7" fill="#fff" stroke="#e3e7ec"/>
+<text x="801" y="546" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="400" fill="#2b2f36" text-anchor="middle">s3://&lt;bucket&gt;/landing</text>
+<g filter="url(#sh)"><rect x="1000" y="222" width="262" height="355" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M1000,246 V236 Q1000,222 1014,222 H1248 Q1262,222 1262,236 V246 Z" fill="#B87333"/>
+<text x="1131" y="274" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#B87333" text-anchor="middle">BRONZE</text>
+<rect x="1101" y="297" width="60" height="60" rx="13" fill="#B87333"/>
+<polygon points="1131.0,304.9 1135.2,319.6 1150.1,315.9 1139.5,327.0 1150.1,338.1 1135.2,334.4 1131.0,349.1 1126.8,334.4 1111.9,338.1 1122.5,327.0 1111.9,315.9 1126.8,319.6" fill="#fff"/>
+<rect x="1149" y="340" width="26" height="22" rx="6" fill="#fff" stroke="#B87333" stroke-width="2"/>
+<text x="1162" y="356" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#B87333" text-anchor="middle">1</text>
+<text x="1131" y="392" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1d2433" text-anchor="middle">Job 1 · Standardize</text>
+<text x="1131" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">explicit nested schema</text>
+<text x="1131" y="451" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">one row per report</text>
+<text x="1131" y="476" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">+ source_file, ingested_at</text>
+<rect x="1016" y="525" width="230" height="32" rx="7" fill="#fff" stroke="#e3e7ec"/>
+<text x="1131" y="546" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="400" fill="#2b2f36" text-anchor="middle">bronze/reports</text>
+<g filter="url(#sh)"><rect x="1310" y="222" width="262" height="355" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M1310,246 V236 Q1310,222 1324,222 H1558 Q1572,222 1572,236 V246 Z" fill="#7C8794"/>
+<text x="1441" y="274" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#7C8794" text-anchor="middle">SILVER</text>
+<rect x="1411" y="297" width="60" height="60" rx="13" fill="#7C8794"/>
+<polygon points="1441.0,304.9 1445.2,319.6 1460.1,315.9 1449.5,327.0 1460.1,338.1 1445.2,334.4 1441.0,349.1 1436.8,334.4 1421.9,338.1 1432.5,327.0 1421.9,315.9 1436.8,319.6" fill="#fff"/>
+<rect x="1459" y="340" width="26" height="22" rx="6" fill="#fff" stroke="#7C8794" stroke-width="2"/>
+<text x="1472" y="356" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#7C8794" text-anchor="middle">2</text>
+<text x="1441" y="392" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1d2433" text-anchor="middle">Job 2 · Clean</text>
+<text x="1441" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">explode drugs + reactions</text>
+<text x="1441" y="451" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">decode codes · dedup</text>
+<text x="1441" y="476" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">DQ checks: fail = stop</text>
+<rect x="1326" y="525" width="230" height="32" rx="7" fill="#fff" stroke="#e3e7ec"/>
+<text x="1441" y="546" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="400" fill="#2b2f36" text-anchor="middle">silver/*</text>
+<g filter="url(#sh)"><rect x="1620" y="222" width="262" height="355" rx="14" fill="#fff" stroke="#e3e7ec"/></g>
+<path d="M1620,246 V236 Q1620,222 1634,222 H1868 Q1882,222 1882,236 V246 Z" fill="#C99A00"/>
+<text x="1751" y="274" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C99A00" text-anchor="middle">GOLD</text>
+<rect x="1721" y="297" width="60" height="60" rx="13" fill="#C99A00"/>
+<polygon points="1751.0,304.9 1755.2,319.6 1770.1,315.9 1759.5,327.0 1770.1,338.1 1755.2,334.4 1751.0,349.1 1746.8,334.4 1731.9,338.1 1742.5,327.0 1731.9,315.9 1746.8,319.6" fill="#fff"/>
+<rect x="1769" y="340" width="26" height="22" rx="6" fill="#fff" stroke="#C99A00" stroke-width="2"/>
+<text x="1782" y="356" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#C99A00" text-anchor="middle">3</text>
+<text x="1751" y="392" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1d2433" text-anchor="middle">Job 3 · Answer</text>
+<text x="1751" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">serious-report share</text>
+<text x="1751" y="451" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">top reactions per drug</text>
+<text x="1751" y="476" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle">aggregations (Spark SQL)</text>
+<rect x="1636" y="525" width="230" height="32" rx="7" fill="#fff" stroke="#e3e7ec"/>
+<text x="1751" y="546" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="400" fill="#2b2f36" text-anchor="middle">gold/*</text>
+<line x1="316" y1="327" x2="356" y2="327" stroke="#2b2f36" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="626" y1="327" x2="666" y2="327" stroke="#2b2f36" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="936" y1="327" x2="996" y2="327" stroke="#2b2f36" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="1266" y1="327" x2="1306" y2="327" stroke="#2b2f36" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="1576" y1="327" x2="1616" y2="327" stroke="#2b2f36" stroke-width="2.5" marker-end="url(#ah)"/>
+<g filter="url(#sh)"><rect x="28" y="655" width="620" height="250" rx="16" fill="#fff" stroke="#e3e7ec"/></g>
+<text x="53" y="694" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1d2433" text-anchor="start">What the PySpark jobs show</text>
+<text x="53" y="722" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="start">Reads nested JSON with an explicit schema, flattens arrays with</text>
+<text x="53" y="744" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="start">explode(), and republishes any quarter safely through a manifest.</text>
+<rect x="53" y="768" width="172" height="32" rx="16" fill="#E8F6EE"/>
+<text x="139.0" y="789" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#1E7A45" text-anchor="middle">Nested JSON schema</text>
+<rect x="253" y="768" width="156" height="32" rx="16" fill="#EAF2FD"/>
+<text x="331.0" y="789" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#1F5FBF" text-anchor="middle">explode() arrays</text>
+<rect x="53" y="810" width="243" height="32" rx="16" fill="#FDF0E6"/>
+<text x="174.5" y="831" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#B4540A" text-anchor="middle">Window functions (rankings)</text>
+<rect x="340" y="810" width="140" height="32" rx="16" fill="#F1EDFD"/>
+<text x="410.0" y="831" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#5B3CC4" text-anchor="middle">Broadcast join</text>
+<rect x="53" y="852" width="243" height="32" rx="16" fill="#E6F6F8"/>
+<text x="174.5" y="873" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#0E7C86" text-anchor="middle">pytest + local SparkSession</text>
+<rect x="305" y="852" width="243" height="32" rx="16" fill="#F0F2F5"/>
+<text x="426.5" y="873" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#4A5560" text-anchor="middle">pandas vs PySpark benchmark</text>
+<g filter="url(#sh)"><rect x="688" y="655" width="992" height="200" rx="16" fill="#fff" stroke="#bfddf5" stroke-width="1.5"/></g>
+<g transform="translate(738,700) scale(0.62)">
+<path transform="rotate(0)" d="M0,0 C8,-30 30,-44 44,-34 C30,-26 22,-14 0,0 Z" fill="none" stroke="#017CEE" stroke-width="4.5" stroke-linejoin="round"/>
+<path transform="rotate(90)" d="M0,0 C8,-30 30,-44 44,-34 C30,-26 22,-14 0,0 Z" fill="none" stroke="#017CEE" stroke-width="4.5" stroke-linejoin="round"/>
+<path transform="rotate(180)" d="M0,0 C8,-30 30,-44 44,-34 C30,-26 22,-14 0,0 Z" fill="none" stroke="#017CEE" stroke-width="4.5" stroke-linejoin="round"/>
+<path transform="rotate(270)" d="M0,0 C8,-30 30,-44 44,-34 C30,-26 22,-14 0,0 Z" fill="none" stroke="#017CEE" stroke-width="4.5" stroke-linejoin="round"/>
+</g>
+<text x="786" y="700" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1d2433" text-anchor="start">Apache Airflow</text>
+<text x="786" y="726" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="start">DAG drug_events_quarterly_pipeline · one quarter per run · backfills · retries · safe reprocessing · Docker</text>
+<rect x="706" y="762" width="124" height="66" rx="10" fill="#eef6fd" stroke="#bfddf5"/>
+<text x="768" y="790" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#1F5FBF" text-anchor="middle">resolve_quarter</text>
+<text x="768" y="813" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a75" text-anchor="middle">pick the quarter</text>
+<rect x="845" y="762" width="124" height="66" rx="10" fill="#eef6fd" stroke="#bfddf5"/>
+<text x="907" y="790" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#1F5FBF" text-anchor="middle">check_published</text>
+<text x="907" y="813" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a75" text-anchor="middle">read download.json</text>
+<line x1="831" y1="795" x2="843" y2="795" stroke="#1F7AE0" stroke-width="2.2" marker-end="url(#ahb)"/>
+<rect x="984" y="762" width="124" height="66" rx="10" fill="#eef6fd" stroke="#bfddf5"/>
+<text x="1046" y="790" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#1F5FBF" text-anchor="middle">ingest</text>
+<text x="1046" y="813" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a75" text-anchor="middle">ZIP → JSONL → S3</text>
+<line x1="970" y1="795" x2="982" y2="795" stroke="#1F7AE0" stroke-width="2.2" marker-end="url(#ahb)"/>
+<rect x="1123" y="762" width="124" height="66" rx="10" fill="#eef6fd" stroke="#bfddf5"/>
+<text x="1185" y="790" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#1F5FBF" text-anchor="middle">bronze_job</text>
+<text x="1185" y="813" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a75" text-anchor="middle">schema · types</text>
+<line x1="1109" y1="795" x2="1121" y2="795" stroke="#1F7AE0" stroke-width="2.2" marker-end="url(#ahb)"/>
+<rect x="1262" y="762" width="124" height="66" rx="10" fill="#eef6fd" stroke="#bfddf5"/>
+<text x="1324" y="790" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#1F5FBF" text-anchor="middle">silver_job</text>
+<text x="1324" y="813" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a75" text-anchor="middle">flatten · checks</text>
+<line x1="1248" y1="795" x2="1260" y2="795" stroke="#1F7AE0" stroke-width="2.2" marker-end="url(#ahb)"/>
+<rect x="1401" y="762" width="124" height="66" rx="10" fill="#eef6fd" stroke="#bfddf5"/>
+<text x="1463" y="790" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#1F5FBF" text-anchor="middle">gold_job</text>
+<text x="1463" y="813" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a75" text-anchor="middle">aggregations</text>
+<line x1="1387" y1="795" x2="1399" y2="795" stroke="#1F7AE0" stroke-width="2.2" marker-end="url(#ahb)"/>
+<rect x="1540" y="762" width="124" height="66" rx="10" fill="#eef6fd" stroke="#bfddf5"/>
+<text x="1602" y="790" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#1F5FBF" text-anchor="middle">record_state</text>
+<text x="1602" y="813" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a75" text-anchor="middle">write manifest</text>
+<line x1="1526" y1="795" x2="1538" y2="795" stroke="#1F7AE0" stroke-width="2.2" marker-end="url(#ahb)"/>
+<path d="M720,655 V615 H336 V350" fill="none" stroke="#1F7AE0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ahb)"/>
+<text x="346" y="606" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F6FB2" text-anchor="start">triggers</text>
+<text x="336" y="318" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#2b2f36" text-anchor="middle">pull</text>
+<line x1="966" y1="655" x2="966" y2="342" stroke="#1F7AE0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ahb)"/>
+<text x="976" y="630" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F6FB2" text-anchor="start">runs the Spark jobs</text>
+<line x1="1800" y1="579" x2="1800" y2="651" stroke="#2b2f36" stroke-width="2.5" marker-end="url(#ah)"/>
+<g filter="url(#sh)"><rect x="1700" y="655" width="250" height="385" rx="16" fill="#fff" stroke="#C99A00" stroke-width="2"/></g>
+<text x="1722" y="691" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700" fill="#1F3A68" text-anchor="start">gold/ (Parquet)</text>
+<text x="1722" y="710" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5b6472" text-anchor="start">queried with Spark SQL</text>
+<rect x="1716" y="728" width="218" height="52" rx="9" fill="#fff" stroke="#efe2b8"/>
+<text x="1825" y="750" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#1d2433" text-anchor="middle">drug_safety_summary</text>
+<text x="1825" y="769" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#A67C00" text-anchor="middle">quarter × drug</text>
+<rect x="1716" y="789" width="218" height="52" rx="9" fill="#fff" stroke="#efe2b8"/>
+<text x="1825" y="811" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#1d2433" text-anchor="middle">drug_top_reactions</text>
+<text x="1825" y="830" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#A67C00" text-anchor="middle">quarter × drug × reaction</text>
+<rect x="1716" y="850" width="218" height="52" rx="9" fill="#fff" stroke="#efe2b8"/>
+<text x="1825" y="872" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#1d2433" text-anchor="middle">reaction_signals</text>
+<text x="1825" y="891" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#A67C00" text-anchor="middle">drug × reaction</text>
+<rect x="1716" y="911" width="218" height="52" rx="9" fill="#fff" stroke="#efe2b8"/>
+<text x="1825" y="933" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#1d2433" text-anchor="middle">manufacturer_summary</text>
+<text x="1825" y="952" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#A67C00" text-anchor="middle">quarter × manufacturer</text>
+<rect x="1716" y="972" width="218" height="52" rx="9" fill="#fff" stroke="#efe2b8"/>
+<text x="1825" y="994" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#1d2433" text-anchor="middle">quarterly_overview</text>
+<text x="1825" y="1013" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#A67C00" text-anchor="middle">quarter</text>
+<line x1="45" y1="1060" x2="88" y2="1060" stroke="#2b2f36" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="100" y="1066" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#2b2f36" text-anchor="start">data flow</text>
+<line x1="210" y1="1060" x2="253" y2="1060" stroke="#1F7AE0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ahb)"/>
+<text x="265" y="1066" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#2b2f36" text-anchor="start">orchestration (Airflow)</text>
+<text x="688" y="1066" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6472" text-anchor="start">Spark runs in local mode inside the Airflow container and reads / writes S3 directly (s3a). Results: Spark SQL on gold + README charts.</text>
+</svg>

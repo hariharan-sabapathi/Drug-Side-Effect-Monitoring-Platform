@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "cpus": 4,
+    "python": "3.11.18",
+    "driver_memory": "6g",
+    "pandas_mem_cap_gb": 12.0,
+    "runs": 3,
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39"
+  },
+  "results": [
+    {
+      "size": "1f",
+      "files": 1,
+      "reports": 12000,
+      "gz_gb": 0.16,
+      "runs_planned": 3,
+      "pandas": {
+        "status": "ok",
+        "median_wall_s": 13.9,
+        "median_work_s": 13.7,
+        "peak_mb": 3733,
+        "runs": 3
+      },
+      "spark": {
+        "status": "ok",
+        "median_wall_s": 13.2,
+        "median_work_s": 12.6,
+        "peak_mb": 110,
+        "runs": 3
+      },
+      "same_result": "yes (row by row)"
+    },
+    {
+      "size": "5f",
+      "files": 5,
+      "reports": 60000,
+      "gz_gb": 0.72,
+      "runs_planned": 3,
+      "pandas": {
+        "status": "ok",
+        "median_wall_s": 62.3,
+        "median_work_s": 61.6,
+        "peak_mb": 10537,
+        "runs": 3
+      },
+      "spark": {
+        "status": "ok",
+        "median_wall_s": 20.3,
+        "median_work_s": 19.8,
+        "peak_mb": 125,
+        "runs": 3
+      },
+      "same_result": "yes (row by row)"
+    },
+    {
+      "size": "1q",
+      "files": 36,
+      "reports": 421396,
+      "gz_gb": 3.01,
+      "runs_planned": 1,
+      "pandas": {
+        "status": "out of memory",
+        "median_wall_s": null,
+        "median_work_s": null,
+        "peak_mb": null,
+        "runs": 0
+      },
+      "spark": {
+        "status": "ok",
+        "median_wall_s": 50.4,
+        "median_work_s": 49.8,
+        "peak_mb": 155,
+        "runs": 1
+      },
+      "same_result": "n/a (pandas did not finish)"
+    },
+    {
+      "size": "4q",
+      "files": 129,
+      "reports": 1514611,
+      "gz_gb": 11.27,
+      "runs_planned": 1,
+      "pandas": {
+        "status": "out of memory",
+        "median_wall_s": null,
+        "median_work_s": null,
+        "peak_mb": null,
+        "runs": 0
+      },
+      "spark": {
+        "status": "ok",
+        "median_wall_s": 143.0,
+        "median_work_s": 142.2,
+        "peak_mb": 155,
+        "runs": 1
+      },
+      "same_result": "n/a (pandas did not finish)"
+    }
+  ]
+}

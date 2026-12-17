@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" width="2000" height="1000">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;display=swap');
+    text { font-family: Quicksand, Inter, Arial, sans-serif; fill: #111; }
+    .title { font-size: 42px; font-weight: 600; }
+    .section { font-size: 30px; font-weight: 500; }
+    .name { font-size: 26px; font-weight: 600; }
+    .small { font-size: 15px; fill: #444; }
+    .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 15px; fill: #333; }
+    .box { fill: #fff; stroke: #111; stroke-width: 2.5; }
+    .frame { fill: none; stroke: #111; stroke-width: 2.5; }
+    .arrow { stroke: #333; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#333"/>
+    </marker>
+    <linearGradient id="s3green" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1B660F"/><stop offset="1" stop-color="#6CAE3E"/>
+    </linearGradient>
+
+    <!-- database stack -->
+    <symbol id="db" viewBox="0 0 120 120">
+      <g>
+        <rect x="10" y="78" width="100" height="28" fill="#1F3A68"/><ellipse cx="60" cy="78" rx="50" ry="10" fill="#2B4C86"/>
+        <line x1="42" y1="94" x2="78" y2="94" stroke="#6EC1FF" stroke-width="3" stroke-dasharray="7 5"/>
+        <rect x="10" y="48" width="100" height="28" fill="#1F3A68"/><ellipse cx="60" cy="48" rx="50" ry="10" fill="#2B4C86"/>
+        <line x1="42" y1="64" x2="78" y2="64" stroke="#6EC1FF" stroke-width="3" stroke-dasharray="7 5"/>
+        <rect x="10" y="18" width="100" height="28" fill="#1F3A68"/><ellipse cx="60" cy="18" rx="50" ry="10" fill="#2B4C86"/>
+        <line x1="42" y1="34" x2="78" y2="34" stroke="#6EC1FF" stroke-width="3" stroke-dasharray="7 5"/>
+        <path d="M4,100 Q19,90 34,100 T64,100 T94,100 T116,99 V118 H4 Z" fill="#29B5E8"/>
+        <path d="M14,108 Q24,103 34,108 T54,108 T74,108 T94,108" stroke="#fff" stroke-width="2" fill="none" opacity="0.8"/>
+      </g>
+    </symbol>
+
+    <path id="star" d="M0,-12 L2.9,-4 L11.4,-3.7 L4.8,1.6 L7.1,9.7 L0,4.9 L-7.1,9.7 L-4.8,1.6 L-11.4,-3.7 L-2.9,-4 Z"/>
+
+    <!-- file card -->
+    <symbol id="file" viewBox="0 0 60 72">
+      <path d="M4,2 H40 L56,18 V70 H4 Z" fill="#fff" stroke="#222" stroke-width="2.5"/>
+      <path d="M40,2 V18 H56" fill="none" stroke="#222" stroke-width="2.5"/>
+      <line x1="12" y1="30" x2="48" y2="30" stroke="#999" stroke-width="2"/>
+      <line x1="12" y1="38" x2="48" y2="38" stroke="#999" stroke-width="2"/>
+    </symbol>
+  </defs>
+<rect width="2000" height="1000" fill="#fff"/>
+<text x="1000" y="70" text-anchor="middle" class="title">Drug Side Effects Platform</text>
+<g transform="translate(0,-60)">
+<text x="185" y="470" text-anchor="middle" class="name">open.fda.gov</text>
+<rect x="50" y="490" width="270" height="250" class="box"/>
+<g transform="translate(70,505)"><rect width="230" height="34" rx="6" fill="#eef2f8" stroke="#1F3A68" stroke-width="2"/><circle cx="14" cy="17" r="4" fill="#FF5F56"/><circle cx="27" cy="17" r="4" fill="#FFBD2E"/><circle cx="40" cy="17" r="4" fill="#27C93F"/><text x="56" y="22" style="font-family:'JetBrains Mono',monospace;font-size:12px;fill:#1F3A68">quarterly JSON downloads</text></g>
+<circle cx="80" cy="571" r="6" fill="#1F3A68"/>
+<text x="95" y="577" class="name" style="font-size:14.5px">Drug side-effect reports</text>
+<text x="95" y="599" class="small" style="font-size:13px">~350k reports per quarter</text>
+<circle cx="80" cy="651" r="6" fill="#1F3A68"/>
+<text x="95" y="657" class="name" style="font-size:14.5px">Nested JSON</text>
+<text x="95" y="679" class="small" style="font-size:13px">drug + reaction lists per report</text>
+<text x="185" y="790" text-anchor="middle" class="section">Data Sources</text>
+<rect x="370" y="235" width="1385" height="790" class="frame"/>
+<rect x="395" y="180" width="140" height="105" class="box"/>
+<g transform="translate(420,200)" fill="#2496ED"><rect x="18" y="0" width="16" height="14"/><rect x="36" y="0" width="16" height="14"/><rect x="0" y="16" width="16" height="14"/><rect x="18" y="16" width="16" height="14"/><rect x="36" y="16" width="16" height="14"/><rect x="54" y="16" width="16" height="14"/><path d="M-4,34 H86 Q90,34 88,40 Q78,64 40,66 Q4,66 -4,40 Z"/></g>
+<text x="555" y="222" class="section" style="font-size:26px">Docker Compose</text>
+<rect x="400" y="365" width="1325" height="630" class="frame"/>
+<rect x="735" y="300" width="300" height="125" class="box"/>
+<g transform="translate(795,362)">
+<path transform="rotate(0)" d="M0,0 C8,-30 30,-44 44,-34 C30,-26 22,-14 0,0 Z" fill="none" stroke="#017CEE" stroke-width="3.5" stroke-linejoin="round"/>
+<path transform="rotate(90)" d="M0,0 C8,-30 30,-44 44,-34 C30,-26 22,-14 0,0 Z" fill="none" stroke="#017CEE" stroke-width="3.5" stroke-linejoin="round"/>
+<path transform="rotate(180)" d="M0,0 C8,-30 30,-44 44,-34 C30,-26 22,-14 0,0 Z" fill="none" stroke="#017CEE" stroke-width="3.5" stroke-linejoin="round"/>
+<path transform="rotate(270)" d="M0,0 C8,-30 30,-44 44,-34 C30,-26 22,-14 0,0 Z" fill="none" stroke="#017CEE" stroke-width="3.5" stroke-linejoin="round"/>
+<circle r="4" fill="#017CEE"/></g>
+<text x="855" y="352" class="small" style="font-size:18px;fill:#555">Apache</text>
+<text x="855" y="392" style="font-size:38px;font-weight:600;fill:#333">Airflow</text>
+<text x="715" y="352" text-anchor="end" class="section">Orchestration</text>
+<rect x="430" y="565" width="200" height="245" class="box"/>
+<g transform="translate(480,600)"><rect x="0" y="0" width="100" height="100" rx="20" fill="#3776AB"/><g stroke="#FFD43B" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="50" y1="20" x2="50" y2="60"/><polyline points="32,44 50,62 68,44"/><line x1="24" y1="78" x2="76" y2="78"/></g></g>
+<text x="530" y="742" text-anchor="middle" class="name">Python</text>
+<text x="530" y="768" text-anchor="middle" class="small" style="font-size:13px">download · unzip</text>
+<text x="530" y="788" text-anchor="middle" class="small" style="font-size:13px">JSON → JSON Lines → S3</text>
+<text x="530" y="545" text-anchor="middle" class="section" style="font-size:24px">Ingestion</text>
+<rect x="665" y="500" width="1030" height="400" class="frame"/>
+<rect x="1095" y="438" width="170" height="155" class="box"/>
+<rect x="1130" y="452" width="100" height="100" rx="4" fill="url(#s3green)"/>
+<g transform="translate(1130,452) scale(0.735)" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round"><ellipse cx="68" cy="40" rx="43" ry="12"/><path d="M25,40 L35,105 Q68,118 101,105 L111,40"/><line x1="68" y1="62" x2="105" y2="81" stroke-width="4.5"/><circle cx="68" cy="62" r="5" fill="#fff"/></g>
+<text x="1180" y="580" text-anchor="middle" class="small" style="font-weight:600">Amazon S3</text>
+<text x="1080" y="490" text-anchor="end" class="section">Data Lake</text>
+<rect x="685" y="610" width="190" height="235" class="box"/>
+<use href="#file" x="735.0" y="626" width="90" height="108"/>
+<text x="780.0" y="780" text-anchor="middle" class="name">Landing</text>
+<text x="780.0" y="805" text-anchor="middle" class="mono">landing/</text>
+<text x="780.0" y="831" text-anchor="middle" class="small" style="font-size:13px">ZIP + JSON Lines, as is</text>
+<rect x="905" y="610" width="245" height="235" class="box"/>
+<rect x="972.5" y="632" width="110" height="96" rx="8" fill="#fff" stroke="#1F3A68" stroke-width="3"/><rect x="982.5" y="644" width="18.0" height="72" rx="3" fill="#1F3A68"/><rect x="1006.5" y="644" width="18.0" height="72" rx="3" fill="#2B4C86"/><rect x="1030.5" y="644" width="18.0" height="72" rx="3" fill="#3D6BB3"/><rect x="1054.5" y="644" width="18.0" height="72" rx="3" fill="#29B5E8"/>
+<text x="1027.5" y="780" text-anchor="middle" class="name">Bronze</text>
+<text x="1027.5" y="805" text-anchor="middle" class="mono">bronze/</text>
+<text x="1027.5" y="831" text-anchor="middle" class="small" style="font-size:13px">nested schema · metadata</text>
+<g transform="translate(1140,620)"><polygon points="-16,10 -24,48 -12,40 -4,50 2,12" fill="#B5651D"/><polygon points="16,10 24,48 12,40 4,50 -2,12" fill="#A0522D"/><circle r="27" fill="#B87333" stroke="#7A4A1E" stroke-width="3"/><circle r="18" fill="#CD7F32"/><use href="#star" fill="#5A3412"/></g>
+<rect x="1175" y="610" width="245" height="235" class="box"/>
+<rect x="1242.5" y="632" width="110" height="96" rx="8" fill="#fff" stroke="#1F3A68" stroke-width="3"/><rect x="1252.5" y="644" width="18.0" height="72" rx="3" fill="#1F3A68"/><rect x="1276.5" y="644" width="18.0" height="72" rx="3" fill="#2B4C86"/><rect x="1300.5" y="644" width="18.0" height="72" rx="3" fill="#3D6BB3"/><rect x="1324.5" y="644" width="18.0" height="72" rx="3" fill="#29B5E8"/>
+<text x="1297.5" y="780" text-anchor="middle" class="name">Silver</text>
+<text x="1297.5" y="805" text-anchor="middle" class="mono">silver/</text>
+<text x="1297.5" y="831" text-anchor="middle" class="small" style="font-size:13px">flatten · clean · checks</text>
+<g transform="translate(1410,620)"><polygon points="-16,10 -24,48 -12,40 -4,50 2,12" fill="#2F6FE0"/><polygon points="16,10 24,48 12,40 4,50 -2,12" fill="#2559BF"/><circle r="27" fill="#A9B2BC" stroke="#6B7580" stroke-width="3"/><circle r="18" fill="#D9DEE3"/><use href="#star" fill="#4A525B"/></g>
+<rect x="1445" y="610" width="230" height="235" class="box"/>
+<rect x="1505.0" y="632" width="110" height="96" rx="8" fill="#fff" stroke="#1F3A68" stroke-width="3"/><rect x="1515.0" y="644" width="18.0" height="72" rx="3" fill="#1F3A68"/><rect x="1539.0" y="644" width="18.0" height="72" rx="3" fill="#2B4C86"/><rect x="1563.0" y="644" width="18.0" height="72" rx="3" fill="#3D6BB3"/><rect x="1587.0" y="644" width="18.0" height="72" rx="3" fill="#29B5E8"/>
+<text x="1560.0" y="780" text-anchor="middle" class="name">Gold</text>
+<text x="1560.0" y="805" text-anchor="middle" class="mono">gold/</text>
+<text x="1560.0" y="831" text-anchor="middle" class="small" style="font-size:13px">drug risk · top reactions</text>
+<g transform="translate(1665,620)"><polygon points="-16,10 -24,48 -12,40 -4,50 2,12" fill="#D62828"/><polygon points="16,10 24,48 12,40 4,50 -2,12" fill="#B71C1C"/><circle r="27" fill="#F2B705" stroke="#B8860B" stroke-width="3"/><circle r="18" fill="#FFD54A"/><use href="#star" fill="#7A5A00"/></g>
+<rect x="1050" y="860" width="260" height="90" class="box"/>
+<rect x="1070" y="875" width="60" height="60" rx="12" fill="#E25A1C"/>
+<polygon points="1100.0,884.2 1104.0,898.1 1118.0,894.6 1108.0,905.0 1118.0,915.4 1104.0,911.9 1100.0,925.8 1096.0,911.9 1082.0,915.4 1092.0,905.0 1082.0,894.6 1096.0,898.1" fill="#fff"/>
+<text x="1145" y="908" style="font-size:34px;font-weight:700;fill:#E25A1C">PySpark</text>
+<text x="1146" y="932" class="small" style="font-size:13px">3 jobs + tests</text>
+<text x="1180" y="982" text-anchor="middle" class="section" style="font-size:26px">Data Processing</text>
+<rect x="1790" y="565" width="190" height="300" class="box"/>
+<g transform="translate(1820,585)"><rect x="5" y="70" width="22" height="45" fill="#29B5E8"/><rect x="37" y="52" width="22" height="63" fill="#29B5E8"/><rect x="69" y="34" width="22" height="81" fill="#29B5E8"/><rect x="101" y="12" width="22" height="103" fill="#29B5E8"/><polyline points="0,55 40,30 72,38 128,0" stroke="#FF6B4A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1885" y="740" text-anchor="middle" class="name">Results</text>
+<text x="1885" y="772" text-anchor="middle" class="small" style="font-size:14px">Spark SQL on gold</text>
+<text x="1885" y="794" text-anchor="middle" class="small" style="font-size:14px">findings in README</text>
+<text x="1885" y="816" text-anchor="middle" class="small" style="font-size:14px">pandas vs PySpark</text>
+<text x="1885" y="910" text-anchor="middle" class="section">Analytics</text>
+<path d="M735,395 H646 V600" fill="none" stroke="#1F7AE0" stroke-width="2.5" stroke-dasharray="8 6"/>
+<polygon points="633,600 646,593 646,607" fill="#1F7AE0"/>
+<text x="560" y="385" style="font-size:16px;font-weight:600;fill:#1F6FB2">checks weekly</text>
+<line x1="320" y1="680" x2="428" y2="680" class="arrow"/>
+<text x="323" y="652" class="mono" style="font-size:12px">HTTPS</text>
+<text x="323" y="668" class="mono" style="font-size:12px">pull</text>
+<line x1="630" y1="728" x2="683" y2="728" class="arrow"/>
+<line x1="875" y1="728" x2="903" y2="728" class="arrow"/>
+<line x1="1150" y1="728" x2="1173" y2="728" class="arrow"/>
+<line x1="1420" y1="728" x2="1443" y2="728" class="arrow"/>
+<line x1="1675" y1="728" x2="1788" y2="728" class="arrow"/>
+</g>
+</svg>
