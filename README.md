@@ -211,4 +211,4 @@ docs/             diagrams, charts, findings, validation, Spark plan
 
 ## Author
 
-**&lt;Hariharan Nadanasabapathi&gt;** · [LinkedIn](https://www.linkedin.com/in/<YOUR_LINKEDIN>) · [GitHub](https://github.com/<YOUR_GITHUB>)
+**Hariharan Nadanasabapathi**
